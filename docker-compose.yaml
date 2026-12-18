@@ -1,4 +1,3 @@
-
 services:
   mysql:
     image: mysql:8.0
@@ -15,5 +14,61 @@ services:
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
       - db-data:/var/lib/mysql
 
+  kafka:
+    container_name: kafka
+    image: apache/kafka:latest
+    ports:
+      - "9092:9092"
+      - "9094:9094"
+    environment:
+      environment:
+      #      KAFKA_CLUSTER_ID: "5L6g3nShT-eMCtK--X86sw"
+
+      # KRaft metadata & node identity
+      KAFKA_NODE_ID: 1 # Unique ID for kafka node
+      KAFKA_CLUSTER_ID: 'energy-tracker-cluster-1' # Unique kafka cluster identifier (REQUIRED FOR KRaft MODE)
+      KAFKA_PROCESS_ROLES: 'broker,controller' # Node roles - this instance will act as both broker and controller
+
+      # Controller Quorum Configuration
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:9093' # List of controller nodes that form the Raft quorum
+      KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER' # Listener name used by controllers for internal raft communication
+
+      # Network Listeners ( Internal, External & Controller )
+      KAFKA_LISTENERS: "PLAINTEXT://:9092,EXTERNAL://:9094,CONTROLLER://:9093" # Define all listener endpoints for this kafka node
+      
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094" # What each listener advertises to connecting clients
+
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT" # Map listener names to their security protocol
+
+      KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT' # Which listener brokers should use for internal communication
+
+      # Single-Node Cluster Safety Security (because replication > 1 would break)
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+      # Broker defaults & quality-of-life settings
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0 # Speed up consumer group startup
+      KAFKA_AUTO_CREATE_TOPIC_ENABLE: 'true' # Auto-create topics if they don't already exist
+      KAFKA_NUM_PARTITIONS: 1 # Default number of partitions per topic
+
+    volumes:
+      - ./docker/kafka_data:/var/lib/kafka/data
+
+  kafka-ui:
+    container_name: kafka-ui
+    image: provectuslabs/kafka-ui:latest
+    ports:
+      - "8070:8080"
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_CLUSTERS_0_NANE: local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      DYNAMIC_CONFIG_ENABLED: 'true'
+
+    restart: unless-stopped
+
 volumes:
   db-data:
+  kafka-data:
