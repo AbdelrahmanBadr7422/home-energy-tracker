@@ -8,6 +8,8 @@ import com.microservices_journey.device_service.repository.DeviceRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @AllArgsConstructor
 public class DeviceService {
@@ -18,6 +20,12 @@ public class DeviceService {
         return this.mapToDto(device);
     }
 
+    public List<DeviceDto> getAllDevicesByUserId(Long userId) {
+        List<Device> devices = deviceRepository.findAllByUserId(userId);
+        return devices.stream()
+                .map(this::mapToDto)
+                .toList();
+    }
 
     public DeviceDto createDevice(CreateDeviceDto inputDevice) {
         Device device = new Device();
@@ -60,5 +68,4 @@ public class DeviceService {
         deviceDto.setUserId(device.getUserId());
         return deviceDto;
     }
-
 }
