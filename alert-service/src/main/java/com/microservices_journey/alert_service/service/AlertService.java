@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class AlertService {
 
-    private EmailService emailService;
+    private final EmailService emailService;
 
     public AlertService(EmailService emailService) {
         this.emailService = emailService;
@@ -24,6 +24,5 @@ public class AlertService {
                 "\nThreshold: " + alertingEvent.getThreshold() +
                 "\nEnergy Consumed: " + alertingEvent.getEnergyConsumed();
         emailService.sendEmail(alertingEvent.getEmail(), subject, message, alertingEvent.getUserId());
-
     }
 }

@@ -24,7 +24,7 @@ public class EmailService {
         log.info("Sending mail to: ${}, Subject : ${}", to, subject);
         SimpleMailMessage mailMessage = new SimpleMailMessage();
         mailMessage.setTo(to);
-        mailMessage.setFrom("noreply@microservices_journey.com");
+        mailMessage.setFrom("noreply@microservicesjourney.com");
         mailMessage.setSubject(subject);
         mailMessage.setText(body);
 
