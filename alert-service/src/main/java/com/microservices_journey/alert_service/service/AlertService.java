@@ -13,6 +13,5 @@ public class AlertService {
     public void energyUsageAlertEvent(AlertingEvent alertingEvent) {
         log.info("Received Alert Event: ${}", alertingEvent);
 
-
     }
 }
