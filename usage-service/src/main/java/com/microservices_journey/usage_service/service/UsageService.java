@@ -11,9 +11,9 @@ import com.microservices_journey.kafka.event.EnergyUsageEvent;
 import com.microservices_journey.usage_service.client.DeviceClient;
 import com.microservices_journey.usage_service.client.UserClient;
 import com.microservices_journey.usage_service.dto.DeviceDto;
+import com.microservices_journey.usage_service.dto.UsageDto;
 import com.microservices_journey.usage_service.dto.UserDto;
 import com.microservices_journey.usage_service.model.DeviceEnergy;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -158,5 +158,12 @@ public class UsageService {
                 }
             }
         }
+    }
+
+
+    public UsageDto getXDaysUsageForUser(Long userId, int days) {
+        log.info("Getting usage for user {}, over past {} days", userId, days);
+        final List<DeviceDto> devices = deviceClient.getAlldevicesForUser(userId);
+        return null;
     }
 }
