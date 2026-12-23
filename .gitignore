@@ -25,3 +25,6 @@ influxdb/
 **/autogen/
 *.tsm
 *.wal
+
+# Docker volumes
+volume-data/
