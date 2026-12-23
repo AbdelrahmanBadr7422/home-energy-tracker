@@ -3,12 +3,9 @@ package com.microservices_journey.insight_service.controller;
 import com.microservices_journey.insight_service.InsightDto.InsightDto;
 import com.microservices_journey.insight_service.service.InsightService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.*;
 
-@ResponseStatus
+@RestController
 @RequestMapping("/api/v1/insight")
 public class InsightController {
     private final InsightService insightService;

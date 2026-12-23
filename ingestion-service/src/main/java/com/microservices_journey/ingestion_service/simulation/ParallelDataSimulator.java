@@ -54,7 +54,7 @@ public class ParallelDataSimulator implements CommandLineRunner {
             int requestsForThreads = batchSize + (i < remainder ? 1 : 0);
             executorService.submit(() -> {
                 for (int j = 0; j < requestsForThreads; j++) {
-                    EnergyUsageDto dto = EnergyUsageDto.builder().deviceId(random.nextLong(1, 6)).energyConsumed(Math.round(random.nextDouble(0.0, 2.0) * 100.0) / 100.0).timestamp(LocalDateTime.now().atZone(ZoneId.systemDefault()).toInstant()).build();
+                    EnergyUsageDto dto = EnergyUsageDto.builder().deviceId(random.nextLong(1, 200)).energyConsumed(Math.round(random.nextDouble(0.0, 2.0) * 100.0) / 100.0).timestamp(LocalDateTime.now().atZone(ZoneId.systemDefault()).toInstant()).build();
                     try {
                         HttpHeaders headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);

@@ -171,14 +171,18 @@ public class UsageService {
         final String deviceFilter = deviceIdStrings.stream().map(idStr -> String.format("r[\"deviceId\"] == \"%s\"", idStr)).collect(Collectors.joining(" or "));
 
         String fluxQuery = String.format("""
-                from(bucket: %s)
+                from(bucket: "%s")
                     |> range(start: time(v: %s),stop: time(v: %s))
                     |> filter(fn: (r) => r["_measurement"] == "energy_usage")
                     |> filter(fn: (r) => r["_field"] == "energyConsumed")
                     |> filter(fn: (r) => %s)
                     |> group(columns: ["deviceId"])
-                    |> sum(columns: "_value")
-                """, influxBucket, start.toString(), now.toString(), deviceFilter);
+                    |> sum(column: "_value")
+                """,
+                influxBucket,
+                start.toString(),
+                now.toString(),
+                deviceFilter);
 
         final Map<Long, Double> aggregatedMap = new HashMap<>();
         try {
