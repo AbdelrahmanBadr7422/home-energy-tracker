@@ -1,0 +1,92 @@
+Because AI is the big topic of these
+days, I thought why not talk about the
+agents.md file. So, I recently updated
+the Copilot plugin and I was suggested
+to create an agents.md file for my
+project and I thought why not add it
+because I guess a lot of you guys
+probably use some sort of AI to help you
+code and this is supposed to make your
+life easier. And I also want to show you
+how to use this in your own projects.
+In very simple words, an agents.md file
+is a guide that tells AI how to work in
+our projects. Think of it like a
+rulebook for AI. What it usually
+contains is how your project is
+structured, coding rules, tools and
+frameworks that we use, and things the
+AI should never do.
+You might be wondering why is it useful.
+Without an agents.md file, AI guesses
+how your project works. But if you add
+one, AI is going to follow your rules
+and write better code. Keep in mind that
+some AI agents, for example, Claude,
+they actually are looking for a file
+called Claude.md instead of agents.md.
+But most of the AI agents, they are
+looking for something called agents.md.
+So, make sure to check the documentation
+of your specific AI agent.
+So, I was telling you how when I updated
+Copilot in my IntelliJ, I was presented
+with a pop-up to create a agents.md file
+and that's what I did. I pressed the
+pop-up and I got this really nice prompt
+to get me started. So, basically, this
+is going to analyze the codebase and
+generate a agents.md file, which is
+actually going to get created at the top
+level of our home energy tracker
+project.
+There are some more written depth
+instructions and we can see our AI
+agent, if I'm not wrong, it used GPT-5.
+It went in, it looked through the whole
+codebase, it went through each of the
+services we've got. And what it did was
+create us a readme file. And this is how
+this readme file looks like.
+So, as we said, it's called agents.md
+and it gives you a blueprint of how your
+project looks like. So, for example, it
+says that we need some infrastructure
+such as MySQL, Kafka, InfluxDB, and
+Mailpit. And that's true. If you
+remember in our Docker Compose, we've
+got all these services. It gives you the
+instructions on how to spin up the
+infrastructure, how to stop it, and also
+how to initialize our database.
+It also gives us an overview of the
+architecture. So, it tells us about our
+microservices
+and important infrastructure files. This
+way, our AI agent can avoid looking
+through the whole codebase and this is
+especially useful if you've got
+thousands of files, if your project is
+really big.
+So, this file is basically showing an AI
+agent how to navigate our repo. And in
+here, we can also enforce architecture
+rules. For example, we can also add
+controllers must not contain business
+logic. So, this is a living document.
+It's not something static. It's supposed
+to change.
+So, you can see here some quite in-depth
+information. Of course, as a good
+engineer, you should go over this
+document and make sure it's correct. As
+you might know, AI can hallucinate. If
+you have a good agents.md,
+you're going to avoid your AI agent
+hallucinating in the future. I hope you
+found this useful. AI is becoming quite
+big and we cannot run away from it. So,
+I thought this would be something nice
+to add. Please don't forget to like and
+subscribe as it helps me create better
+videos for you.
