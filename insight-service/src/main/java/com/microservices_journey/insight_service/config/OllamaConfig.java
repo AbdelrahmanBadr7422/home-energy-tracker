@@ -1,4 +1,4 @@
-package com.microservices_journey.insight_service.cinfig;
+package com.microservices_journey.insight_service.config;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.context.annotation.Bean;

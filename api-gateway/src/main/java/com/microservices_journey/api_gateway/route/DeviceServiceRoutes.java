@@ -42,7 +42,7 @@ public class DeviceServiceRoutes {
     public RouterFunction<ServerResponse> deviceServiceApiDocsRoute() {
         return route("device-service-api-docs")
                 .route(RequestPredicates.path("/docs/device-service/v3/api-docs"), http())
-                .before(uri("http://localhost:8080"))
+                .before(uri("http://localhost:8081"))
                 .filter(setPath("/v3/api-docs"))
                 .build();
     }
