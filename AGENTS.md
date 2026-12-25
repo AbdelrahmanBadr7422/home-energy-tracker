@@ -51,7 +51,7 @@ Example agent actions (curl + checks)
 - Force alert: craft a high `watts` payload and confirm Mailpit received an email (web UI at **8025**).
 
 Agent runbook checks (short)
-- Confirm ports reachable: **3306** (MySQL), **9094** (Kafka external), **8072** (Influx), **8025** (Mailpit), **8070** (Kafka UI), **8091** (Keycloak), **9090** (Prometheus), **3000** (Grafana)
+- Confirm ports reachable: **3307** (MySQL), **9094** (Kafka external), **8072** (Influx), **8025** (Mailpit), **8070** (Kafka UI), **8091** (Keycloak), **9090** (Prometheus), **3000** (Grafana)
 - Confirm Kafka topics exist and show message flow (Kafka UI or service logs)
 - Confirm Influx writes by querying the bucket referenced in `docker-compose.yml` envs
 - Check service logs: `docker compose logs <container>` or run the JAR locally and capture stdout
